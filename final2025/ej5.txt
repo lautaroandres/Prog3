@@ -1,0 +1,41 @@
+a.
+    Rho = pd = 0,70 (factor de carga de diseño)
+    p = factor de carga actual
+    pd = factor de carga DE DISEÑO Pd = n/M donde n es la cantidad de buckets ocupados. 
+        Cuando se supera 0,70 (ej 5/6= 0.8333) 
+        se rediseña la tabla hash (enrealidad en 4 ya se rediseña). 
+        ¿Qué pasa ahí? Si es hashing separado con crecicimiento lineal es siempre que 
+        si n/M >= pd entonces M=2*M
+    
+    Tabla primaria (M = 6):
+        [0] → 12 % M
+        [1] → —
+        [2] → —
+        [3] → —
+        [4] → 4 % M
+        [5] → 17 % M
+        Rebalse: 5 (clave 5), 10 (clave 4)
+
+b. 
+    [0] → 12
+    [1] → 13 % M
+    [2] → —
+    [3] → —
+    [4] → 4
+    [5] → 17
+    Rebalse: 5, 10.
+
+c.  al llegar a la inserción de 4 claves ocurre.
+    ¿por que? porque pd = 0.70 y si se inserta una quinta clave p = 5/M = 0.83333 entonce 0.83 > 0.70. (p > pd)
+    al finalizar la inserción de la cuarta clave debería producirse el crecimiento, cuando p todavia es menor a pd.
+    
+d.  No, porque el rebalse puede puede ocurrir igual. 
+    Imaginese que en ese hashing M = 100 y tenemoos solo dos numeros = {50 y 100}, ambas apuntarian a la misma clave
+    y el rebalse ocurriría igual aunque haya 99 lugares mas en la tabla.
+    [0] → 50
+    [1] → —
+    [2] → —
+    ...
+    [99] → —
+    rebalse: 100.
+
